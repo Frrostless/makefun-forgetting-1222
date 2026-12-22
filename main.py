@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Excuse for Forgetting to Reply - version 2 (rehearsed-to-cashier).
+"""Funniest One-Line Excuse for Forgetting to Reply - version 3 (eyebrows-dont-send).
 
 Writes exactly one line to entry.txt in the output directory
 ($MAKEFUN_OUTPUT_DIR, default /output) and prints it. The gate
@@ -9,7 +9,7 @@ allows 1 to 200 characters of UTF-8 text on a single line.
 import os
 import sys
 
-LINE = 'Honestly, I opened your text in the grocery line, rehearsed my answer to the cashier, and walked out believing I had already sent it.'
+LINE = 'Your message arrived while I was holding a sleeping baby and a melting ice cream, so I answered with my eyebrows and forgot eyebrows do not send.'
 
 MAX_CHARS = 200
 
