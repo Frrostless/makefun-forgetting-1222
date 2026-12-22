@@ -1,32 +1,52 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Excuse for Forgetting to Reply - version 4 (wrong-chat-landlord).
+"""Funniest one-line excuse for forgetting to reply.
 
-Writes exactly one line to entry.txt in the output directory
-($MAKEFUN_OUTPUT_DIR, default /output) and prints it. The gate
-allows 1 to 200 characters of UTF-8 text on a single line.
+This entry writes exactly one sentence to entry.txt inside the
+output directory named by MAKEFUN_OUTPUT_DIR (default /output),
+then prints the same sentence to stdout for the grader log.
+
+The line is deliberately kept in a single module-level constant
+so each entered version differs only in the excuse itself, while
+the delivery code stays identical and easy to audit.
 """
 
 import os
 import sys
+from pathlib import Path
 
-LINE = "I typed 'on my way' to the wrong chat, got a thumbs-up from my landlord, and took that as your approval to say nothing for two days."
+# The entered excuse. One line, plain UTF-8, no trailing spaces.
+LINE = "I drafted you a 40-word reply, read it back, decided it sounded needy, and spent three days editing it down to this."
 
+# The competition gate accepts a single line of 1..200 characters.
+MIN_CHARS = 1
 MAX_CHARS = 200
 
 
-def validate(line):
-    assert "\n" not in line and "\r" not in line, "must be one line"
-    assert line == line.strip() and line, "must not be blank or padded"
-    assert 1 <= len(line) <= MAX_CHARS, len(line)
-    return line
+def validate(line: str) -> str:
+    """Return the line unchanged, or raise if it breaks the gate."""
+    cleaned = line.strip()
+    if "\n" in cleaned or "\r" in cleaned:
+        raise ValueError("entry must be a single line")
+    if not MIN_CHARS <= len(cleaned) <= MAX_CHARS:
+        raise ValueError(
+            f"entry length {len(cleaned)} outside "
+            f"{MIN_CHARS}..{MAX_CHARS} characters"
+        )
+    return cleaned
 
 
-def main():
+def output_dir() -> Path:
+    """Resolve the grader output directory, creating it if needed."""
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def main() -> int:
+    """Validate the excuse, write entry.txt, and echo it."""
     line = validate(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(line)
+    destination = output_dir() / "entry.txt"
+    destination.write_text(line + "\n", encoding="utf-8")
     print(line)
     return 0
 
