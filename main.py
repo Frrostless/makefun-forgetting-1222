@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # The entered excuse. One line, plain UTF-8, no trailing spaces.
-LINE = "Honestly, I opened your text in the grocery line, rehearsed my answer to the cashier, and walked out believing I had already sent it."
+LINE = "Your message arrived while I was holding a sleeping baby and a melting ice cream, so I answered with my eyebrows and forgot eyebrows do not send."
 
 # The competition gate accepts a single line of 1..200 characters.
 MIN_CHARS = 1
